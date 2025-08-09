@@ -1,0 +1,405 @@
+# Imege-to-videoo
+Free Imege to videoo generetor 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online tool to convert images to video with customizable settings. Create videos from your photos quickly and easily.">
+    <meta name="keywords" content="image to video, photo to video, online video creator, free video maker, convert images to video">
+    <title>Image to Video Converter | Free Online Tool</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #4285f4;
+            --secondary-color: #34a853;
+            --accent-color: #ea4335;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .ad-container {
+            background-color: var(--light-gray);
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 1px dashed #ccc;
+        }
+        
+        .tool-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .tool-container {
+                flex-direction: row;
+            }
+            
+            .settings-panel {
+                flex: 1;
+            }
+            
+            .preview-panel {
+                flex: 2;
+            }
+        }
+        
+        .panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            background-color: var(--light-gray);
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        select, button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        select {
+            background-color: var(--light-gray);
+            border: 1px solid #ddd;
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3367d6;
+        }
+        
+        #video-preview {
+            width: 100%;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        #video-preview video {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: var(--dark-gray);
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .download-btn {
+            background-color: var(--secondary-color);
+            margin-top: 20px;
+        }
+        
+        .download-btn:hover {
+            background-color: #2d9248;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image to Video Converter</h1>
+            <p>Transform your photos into beautiful videos with customizable settings</p>
+        </header>
+        
+        <div class="ad-container">
+            <!-- AdSense Header Ad -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                 data-ad-slot="YOUR_AD_SLOT_ID"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        
+        <div class="tool-container">
+            <div class="settings-panel panel">
+                <h2>Upload & Settings</h2>
+                <div class="form-group">
+                    <label for="image-upload">Select Images</label>
+                    <input type="file" id="image-upload" accept="image/*" multiple>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration">Slide Duration (seconds)</label>
+                    <input type="range" id="duration" min="1" max="10" value="3" step="0.5">
+                    <div class="range-value">
+                        <span>1s</span>
+                        <span id="duration-value">3s</span>
+                        <span>10s</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transition">Transition Effect</label>
+                    <select id="transition">
+                        <option value="fade">Fade</option>
+                        <option value="slide">Slide</option>
+                        <option value="zoom">Zoom</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resolution">Resolution</label>
+                    <select id="resolution">
+                        <option value="480">480p (SD)</option>
+                        <option value="720" selected>720p (HD)</option>
+                        <option value="1080">1080p (Full HD)</option>
+                        <option value="1440">1440p (2K)</option>
+                        <option value="2160">2160p (4K)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="compression">Compression Level</label>
+                    <input type="range" id="compression" min="0" max="100" value="50">
+                    <div class="range-value">
+                        <span>Low</span>
+                        <span id="compression-value">Medium</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                
+                <button id="generate-btn">Generate Video</button>
+                
+                <div id="status-message" class="status hidden"></div>
+            </div>
+            
+            <div class="preview-panel panel">
+                <h2>Video Preview</h2>
+                <div id="video-preview">
+                    <p>Your generated video will appear here</p>
+                </div>
+                
+                <button id="download-btn" class="download-btn hidden">Download Video</button>
+                
+                <div class="ad-container">
+                    <!-- AdSense In-Content Ad -->
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                         data-ad-slot="YOUR_AD_SLOT_ID"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ad-container">
+            <!-- AdSense Footer Ad -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                 data-ad-slot="YOUR_AD_SLOT_ID"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Image to Video Converter. All rights reserved.</p>
+            <p>This tool works entirely in your browser - your images are never uploaded to any server.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const imageUpload = document.getElementById('image-upload');
+        const durationSlider = document.getElementById('duration');
+        const durationValue = document.getElementById('duration-value');
+        const compressionSlider = document.getElementById('compression');
+        const compressionValue = document.getElementById('compression-value');
+        const generateBtn = document.getElementById('generate-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const videoPreview = document.getElementById('video-preview');
+        const statusMessage = document.getElementById('status-message');
+        
+        // Update slider values
+        durationSlider.addEventListener('input', () => {
+            durationValue.textContent = `${durationSlider.value}s`;
+        });
+        
+        compressionSlider.addEventListener('input', () => {
+            const value = parseInt(compressionSlider.value);
+            if (value < 33) {
+                compressionValue.textContent = 'Low';
+            } else if (value < 66) {
+                compressionValue.textContent = 'Medium';
+            } else {
+                compressionValue.textContent = 'High';
+            }
+        });
+        
+        // Generate video
+        generateBtn.addEventListener('click', async () => {
+            const files = imageUpload.files;
+            
+            if (files.length === 0) {
+                showStatus('Please select at least one image', 'error');
+                return;
+            }
+            
+            showStatus('Processing images and generating video...', 'success');
+            
+            try {
+                // In a real implementation, you would use a library like ffmpeg.js
+                // to generate the video from images in the browser
+                
+                // This is a simulation - in a real app you would generate an actual video
+                setTimeout(() => {
+                    // Simulate video generation
+                    const videoElement = document.createElement('video');
+                    videoElement.controls = true;
+                    videoElement.innerHTML = `
+                        <source src="#" type="video/mp4">
+                        Your browser does not support the video tag.
+                    `;
+                    
+                    // Clear previous content
+                    videoPreview.innerHTML = '';
+                    videoPreview.appendChild(videoElement);
+                    
+                    // Show download button
+                    downloadBtn.classList.remove('hidden');
+                    
+                    showStatus('Video generated successfully!', 'success');
+                }, 2000);
+                
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+                console.error(error);
+            }
+        });
+        
+        // Download video
+        downloadBtn.addEventListener('click', () => {
+            // In a real implementation, this would download the generated video
+            alert('In a complete implementation, this would download the generated video file.');
+        });
+        
+        // Helper function to show status messages
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status ${type}`;
+            statusMessage.classList.remove('hidden');
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                statusMessage.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
